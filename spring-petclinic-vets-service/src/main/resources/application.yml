@@ -7,6 +7,11 @@ spring:
     cache-names: vets
   profiles:
     active: production
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9000
 
 ---
 spring:
@@ -14,3 +19,8 @@ spring:
     activate:
       on-profile: docker
     import: configserver:http://config-server:8888
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://auth-server:9000

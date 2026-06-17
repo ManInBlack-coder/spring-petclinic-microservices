@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./mvnw -q -pl spring-petclinic-authorization-server -am compile)",
+      "Bash(unzip -l ~/.m2/repository/org/springframework/security/spring-security-oauth2-client/7.0.2/spring-security-oauth2-client-7.0.2.jar)",
+      "Bash(./mvnw -q -pl spring-petclinic-genai-service -am compile)",
+      "Bash(./mvnw -q -pl spring-petclinic-customers-service,spring-petclinic-vets-service,spring-petclinic-visits-service -am test)",
+      "Read(//tmp/**)",
+      "Bash(./mvnw -q -pl spring-petclinic-api-gateway,spring-petclinic-genai-service,spring-petclinic-authorization-server -am test)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(./mvnw -q -pl spring-petclinic-api-gateway -am test)",
+      "Bash(unzip -o -q ~/.m2/repository/org/springframework/security/spring-security-test/7.0.2/spring-security-test-7.0.2.jar -d sectest)",
+      "Bash(javap -p sectest/org/springframework/security/test/web/reactive/server/SecurityMockServerConfigurers.class)"
+    ]
+  }
+}

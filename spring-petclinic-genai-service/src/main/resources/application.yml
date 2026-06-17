@@ -7,6 +7,22 @@ spring:
     active: production
   config:
     import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/},optional:classpath:/creds.yaml
+  security:
+    oauth2:
+      client:
+        registration:
+          genai-service:
+            provider: petclinic-auth
+            client-id: genai-service
+            client-secret: genai-secret
+            authorization-grant-type: client_credentials
+            scope: api
+        provider:
+          petclinic-auth:
+            issuer-uri: http://localhost:9000
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9000
   ai:
     chat:
       client:
@@ -43,3 +59,15 @@ spring:
     activate:
       on-profile: docker
     import: configserver:http://config-server:8888
+  security:
+    oauth2:
+      client:
+        registration:
+          genai-service:
+            provider: petclinic-auth
+        provider:
+          petclinic-auth:
+            issuer-uri: http://auth-server:9000
+      resourceserver:
+        jwt:
+          issuer-uri: http://auth-server:9000

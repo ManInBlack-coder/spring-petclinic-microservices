@@ -3,6 +3,8 @@ package org.springframework.samples.petclinic.visits.web;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.samples.petclinic.visits.SecurityConfig;
 import org.springframework.samples.petclinic.visits.model.Visit;
 import org.springframework.samples.petclinic.visits.model.VisitRepository;
 import org.springframework.test.context.ActiveProfiles;
@@ -12,11 +14,13 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static java.util.Arrays.asList;
 import static org.mockito.BDDMockito.given;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(VisitResource.class)
+@Import(SecurityConfig.class)
 @ActiveProfiles("test")
 class VisitResourceTest {
 
@@ -46,7 +50,7 @@ class VisitResourceTest {
                 )
             );
 
-        mvc.perform(get("/pets/visits?petId=111,222"))
+        mvc.perform(get("/pets/visits?petId=111,222").with(jwt()))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.items[0].id").value(1))
             .andExpect(jsonPath("$.items[1].id").value(2))

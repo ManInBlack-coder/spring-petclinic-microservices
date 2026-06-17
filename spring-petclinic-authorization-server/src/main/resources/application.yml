@@ -1,0 +1,45 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: auth-server
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:9000
+        client:
+          petclinic-client:
+            registration:
+              client-id: petclinic-client
+              # plaintext ({noop}) secret since this is a local/demo issuer, not a production IdP
+              client-secret: "{noop}secret"
+              client-authentication-methods:
+                - client_secret_basic
+              authorization-grant-types:
+                - client_credentials
+              scopes:
+                - api
+          genai-service:
+            registration:
+              client-id: genai-service
+              client-secret: "{noop}genai-secret"
+              client-authentication-methods:
+                - client_secret_basic
+              authorization-grant-types:
+                - client_credentials
+              scopes:
+                - api
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+    import: configserver:http://config-server:8888
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://auth-server:9000
